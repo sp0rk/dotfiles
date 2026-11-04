@@ -26,11 +26,27 @@ alias chezmoip="chezmoi update"
 
 # Scrcpy
 # Optional device serial as the first argument; omit to use the only connected device.
-# scrcpy with optional device serial as the first argument.
+# _scrcpy <serial-or-empty> <scrcpy-args...>  — serial first, "" if none.
 # zsh does not word-split unquoted expansions, so build the flag as an array.
-_scrcpy() { local d=(); [[ -n "$1" ]] && { d=(-s "$1"); shift; }; scrcpy "${d[@]}" "$@"; }
-record() { _scrcpy "$1" --show-touches --select-usb --no-audio --record=file.mp4; }
-mirror() { _scrcpy "$1" --show-touches --select-usb --no-audio; }
+_scrcpy() { local serial="$1"; shift; local d=(); [[ -n "$serial" ]] && d=(-s "$serial") || d=(--select-usb); scrcpy "${d[@]}" "$@"; }
+# record [serial] [--to <path>]  — output defaults to ./file.mp4
+record() {
+  local serial="" to="file.mp4"
+  [[ -n "$1" && "$1" != --* ]] && { serial="$1"; shift; }
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --to) to="$2"; shift 2 ;;
+      *) echo "usage: record [serial] [--to <path>]"; return 1 ;;
+    esac
+  done
+  _scrcpy "$serial" --show-touches --no-audio --record="$to"
+}
+# mirror [serial]
+mirror() {
+  local serial=""
+  [[ -n "$1" ]] && serial="$1"
+  _scrcpy "$serial" --show-touches --no-audio
+}
 
 # Adb
 # Each function takes an optional device serial as the first argument.
@@ -43,6 +59,18 @@ recents() { _adb "$1" shell input keyevent KEYCODE_APP_SWITCH; }
 ip() { _adb "$1" shell ip addr show wlan0 | grep -e wlan0$ | cut -d ' ' -f 6 | cut -d/ -f 1; }
 wm() { _adb "$1" shell wm size && _adb "$1" shell wm density; }
 wifi() { _adb "$1" shell am start -a android.settings.WIRELESS_SETTINGS; }
+# screenshot [serial] [--to <path>]  — output defaults to ./screenshot.png
+screenshot() {
+  local serial="" to="screenshot.png"
+  [[ -n "$1" && "$1" != --* ]] && { serial="$1"; shift; }
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --to) to="$2"; shift 2 ;;
+      *) echo "usage: screenshot [serial] [--to <path>]"; return 1 ;;
+    esac
+  done
+  _adb "$serial" exec-out screencap -p > "$to";
+}
 # launch <package> [serial]  — package first, optional serial second
 launch() {
   [[ -z "$1" ]] && { echo "usage: launch <package> [serial]"; return 1; }
