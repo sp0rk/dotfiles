@@ -1,0 +1,14 @@
+{{- $shared := includeTemplate "codex/settings.toml" . -}}
+{{- $file := joinPath .chezmoi.homeDir ".codex/config.toml" -}}
+{{- if stat $file -}}
+  {{- $original := include $file -}}
+  {{- $local := fromToml $original -}}
+  {{- $merged := mergeOverwrite (deepCopy $local) (fromToml $shared) -}}
+  {{- if deepEqual $merged $local -}}
+    {{- $original -}}
+  {{- else -}}
+    {{- toToml $merged -}}
+  {{- end -}}
+{{- else -}}
+  {{- $shared -}}
+{{- end -}}

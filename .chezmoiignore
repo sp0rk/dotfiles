@@ -4,13 +4,16 @@ AGENTS.md
 hooks
 sn_values.zsh
 
+{{ if or (eq (env "CDX_DOTFILES") "1") (ne (index .chezmoi.osRelease "id") "linuxmint") }}
+.codex/AGENTS.md
+{{ end }}
+
 {{ if eq (env "CDX_DOTFILES") "1" }}
 .config/espanso
 .config/kitty
 .config/input-remapper-2
 .config/zsh/secrets.local
 .local/share/applications/fresh-kitty.desktop
-.p10k.zsh
 .sn.zsh
 00_install_fresh.sh
 configure_fresh_desktop.sh

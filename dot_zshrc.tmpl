@@ -53,7 +53,15 @@ zstyle ':fzf-tab:complete:*' fzf-preview '
 '
 source $ZSH/oh-my-zsh.sh
 
-{{ if ne (env "CDX_DOTFILES") "1" -}}
+{{ if eq (env "CDX_DOTFILES") "1" -}}
+if [[ -r ~/.p10k.zsh && -r ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme ]]; then
+  source ~/.p10k.zsh
+  typeset -g POWERLEVEL9K_PROMPT_CHAR_{OK,ERROR}_VIINS_CONTENT_EXPANSION='cdx❯'
+  typeset -g POWERLEVEL9K_INSTANT_PROMPT=off
+  source ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme
+fi
+
+{{ else -}}
 # The macOS plugin defines a cdx function that shadows the Docker launcher.
 if [[ -x "$HOME/.local/bin/cdx" ]] && (( $+functions[cdx] )); then
   unfunction cdx

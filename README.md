@@ -19,6 +19,18 @@ container's home. The profile uses the shared Zsh and terminal tool configs, wit
 tools and plugins supplied by the cdx image. Desktop setup, device helpers, and
 local secrets stay on the host.
 
+## Codex preferences
+
+Edit `.chezmoitemplates/codex/settings.toml` to change the shared Codex model,
+reasoning effort, service tier, or terminal UI preferences. On the host, chezmoi
+merges these keys into `~/.codex/config.toml`. On Linux Mint, it also manages the
+global `~/.codex/AGENTS.md`. Host-only config such as project trust, MCP servers,
+plugin paths, and approval settings stays in the existing local config.
+
+In cdx, chezmoi merges the same keys into the container's own
+`~/.codex/config.toml`. Codex sign-in, sessions, and rules remain local to
+each environment.
+
 ## Managed tools
 
 - Shell

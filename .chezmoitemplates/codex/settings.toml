@@ -1,0 +1,9 @@
+# Shared Codex preferences for the host and cdx.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+service_tier = "default"
+
+[tui]
+status_line = ["model-with-reasoning", "current-dir", "context-remaining", "five-hour-limit", "weekly-limit", "fast-mode"]
+theme = "dracula"
+terminal_title = ["activity", "project-name", "run-state", "thread-title", "git-branch", "task-progress", "current-dir"]
