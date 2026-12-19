@@ -12,6 +12,13 @@ The setup script installs shell and desktop tools and links the repository's Git
 
 Linux uses Fresh's official user-local installer. On macOS, the setup uses the Homebrew formula. Kitty F2 opens Fresh in the current directory and F9 opens a separate Kitty window.
 
+## cdx container
+
+Run `cdx dotfiles` on the host to apply the CLI profile from this checkout to the
+container's home. The profile uses the shared Zsh and terminal tool configs, with
+tools and plugins supplied by the cdx image. Desktop setup, device helpers, and
+local secrets stay on the host.
+
 ## Managed tools
 
 - Shell

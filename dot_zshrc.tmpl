@@ -1,3 +1,4 @@
+{{ if ne (env "CDX_DOTFILES") "1" -}}
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -5,9 +6,11 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+{{ end -}}
 # Pre-zshrc (device-specific)
 [[ -f ~/.config/zsh/pre.local.zsh ]] && source ~/.config/zsh/pre.local.zsh
 
+{{ if ne (env "CDX_DOTFILES") "1" -}}
 # Local secrets
 if [[ -f ~/.config/zsh/secrets.local ]]; then
   set -a
@@ -15,14 +18,22 @@ if [[ -f ~/.config/zsh/secrets.local ]]; then
   set +a
 fi
 
+{{ end -}}
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 
 # OhMyZsh
+{{ if eq (env "CDX_DOTFILES") "1" -}}
+export ZSH=/opt/oh-my-zsh
+ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
+ZSH_THEME=""
+zstyle ':omz:update' mode disabled
+plugins=(git fzf-tab zsh-autosuggestions dirhistory aliases colored-man-pages common-aliases colorize thefuck command-time zsh-syntax-highlighting)
+{{ else -}}
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
 plugins=(git macos sublime fzf-tab zsh-autosuggestions web-search copyfile copybuffer dirhistory 1password aliases colored-man-pages command-not-found common-aliases colorize thefuck command-time zsh-syntax-highlighting)
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
-
+{{ end }}
 # fzf-tab config must be set before Oh My Zsh runs compinit.
 zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
@@ -48,6 +59,7 @@ eval "$(zoxide init zsh --cmd cd)"
 # Pass unmatched globs as literals (e.g. parentheses in branch names)
 setopt NO_NOMATCH
 
+{{ if ne (env "CDX_DOTFILES") "1" -}}
 # Serial-number shortcuts (~/.sn.zsh is a chezmoi symlink into the source dir).
 # Exports each NAME=value line so you can do e.g. `installed $F4`.
 _load_sn() {
@@ -66,6 +78,7 @@ _load_sn() {
 snreload() { _load_sn; }   # re-read ~/.sn.zsh after editing
 _load_sn
 
+{{ end -}}
 # Aliases
 source ~/.zsh_aliases
 

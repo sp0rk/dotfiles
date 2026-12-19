@@ -5,10 +5,12 @@ alias lst="eza --group-directories-last --time-style relative -halTL=2"
 # Bat
 alias cat='bat --paging=never'
 
+{{ if ne (env "CDX_DOTFILES") "1" -}}
 # Docker
 alias dr="docker run -it --rm=true"
 alias drb="dr --entrypoint /bin/bash"
 
+{{ end -}}
 # Git
 alias gs="gst"
 alias gc-="gco -"
@@ -19,6 +21,7 @@ alias gpf="git push -f"
 alias gpn="git push --no-verify"
 alias gpfn="git push -f --no-verify"
 
+{{ if ne (env "CDX_DOTFILES") "1" -}}
 # Chezmoi
 alias chezmoicd="cd ~/.local/share/chezmoi"
 alias chezmoifresh="cd ~/.local/share/chezmoi && fresh --no-restore ."
@@ -90,5 +93,6 @@ launchProd() { _adb "$1" shell monkey -c android.intent.category.LAUNCHER 1 -p c
 # Reveal-md
 alias present="open http://localhost:1948 && docker run --rm -p 1948:1948 -p 35729:35729 -v ~/pres:/slides webpronl/reveal-md:6.1.0 /slides --watch --css style.css --css plugin/chalkboard/style.css --css plugin/customcontrols/style.css"
 
+{{ end -}}
 # Device-specific aliases
 [[ -f ~/.config/zsh/aliases.local.zsh ]] && source ~/.config/zsh/aliases.local.zsh

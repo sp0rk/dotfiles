@@ -1,9 +1,13 @@
 {{- $desktopSync := false -}}
-{{- if eq .chezmoi.os "linux" -}}
+{{- if and (eq .chezmoi.os "linux") (ne (env "CDX_DOTFILES") "1") -}}
 {{-   $desktopSync = promptBoolOnce . "desktopSync" "Sync Linux Mint desktop configuration" false -}}
 {{- end }}
 [edit]
+{{ if eq (env "CDX_DOTFILES") "1" -}}
+    command = "fresh"
+{{ else -}}
     command = {{ joinPath .chezmoi.homeDir ".local/bin/fresh" | quote }}
+{{ end -}}
     args = ["--simple"]
 
 [data]
