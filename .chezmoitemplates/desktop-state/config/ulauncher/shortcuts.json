@@ -33,10 +33,20 @@
         "id": "66334f31-8088-4974-959f-4446586fc9df",
         "name": "TM2020",
         "keyword": "t",
-        "cmd": "wine \"C:\\\\Program Files (x86)\\\\Ubisoft\\\\Ubisoft Game Launcher\\\\upc.exe\" uplay://launch/5595/0",
+        "cmd": "steam steam://rungameid/2225070",
         "icon": "~/Pictures/trackmania.ico",
         "is_default_search": false,
         "run_without_argument": true,
         "added": 1777833005.0442896
+    },
+    "1c7ce451-08ad-41c2-870b-d93e3e88a1f3": {
+        "id": "1c7ce451-08ad-41c2-870b-d93e3e88a1f3",
+        "name": "wine",
+        "keyword": "wine",
+        "cmd": "open ~/.wine/drive_c",
+        "icon": null,
+        "is_default_search": false,
+        "run_without_argument": true,
+        "added": 1792053565.892445
     }
 }

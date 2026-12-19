@@ -7,3 +7,7 @@ sn_values.zsh
 {{ if ne (index .chezmoi.osRelease "id") "linuxmint" }}
 private_dot_config/input-remapper-2
 {{ end }}
+
+{{ if ne .chezmoi.os "linux" }}
+.local/share/applications/fresh-kitty.desktop
+{{ end }}

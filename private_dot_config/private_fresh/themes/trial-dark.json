@@ -1,0 +1,8 @@
+{
+  "name": "Trial Dark",
+  "extends": "builtin://dark",
+  "editor": {
+    "selection_bg": [54, 91, 135],
+    "selection_fg": [255, 255, 255]
+  }
+}

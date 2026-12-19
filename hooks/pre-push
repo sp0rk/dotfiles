@@ -1,13 +1,20 @@
 #!/bin/bash
-while true; do
-  diff=$(chezmoi diff)
-  [ -z "$diff" ] && break
-  echo "chezmoi diff is not empty:"
-  echo "$diff"
+pending=$(chezmoi diff --exclude=scripts) || exit 1
+while [ -n "$pending" ]; do
+  echo "Managed files differ from the chezmoi source:"
+  printf '%s\n' "$pending"
   echo ""
-  read -rp "Run 'chezmoi apply'? [y/f(force push)/q(abort, default)] " answer < /dev/tty
+  read -rp "Run 'chezmoi apply'? [y/f(skip check)/q(abort, default)] " answer < /dev/tty || exit 1
   case "$answer" in
-    y|Y) chezmoi apply ;;
+    y|Y)
+      chezmoi apply || exit 1
+      remaining=$(chezmoi diff --exclude=scripts) || exit 1
+      if [ "$remaining" = "$pending" ]; then
+        echo "Push aborted. The managed file differences are unchanged after applying." >&2
+        exit 1
+      fi
+      pending=$remaining
+      ;;
     f|F) break ;;
     *) echo "Push aborted."; exit 1 ;;
   esac

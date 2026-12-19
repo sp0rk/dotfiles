@@ -51,12 +51,6 @@ ensure_bat_command_linux() {
   ln -sf /usr/bin/batcat "$HOME/.local/bin/bat"
 }
 
-github_latest_lite_xl_tag() {
-  curl -fsSL https://api.github.com/repos/lite-xl/lite-xl/releases/latest |
-    sed -n 's/.*"tag_name": "\(v[^"]*\)".*/\1/p' |
-    head -n 1
-}
-
 github_latest_bottom_tag() {
   curl -fsSL https://api.github.com/repos/ClementTsang/bottom/releases/latest |
     sed -n 's/.*"tag_name": "\([^"]*\)".*/\1/p' |
@@ -67,65 +61,6 @@ github_latest_yazi_tag() {
   curl -fsSL https://api.github.com/repos/sxyazi/yazi/releases/latest |
     sed -n 's/.*"tag_name": "\([^"]*\)".*/\1/p' |
     head -n 1
-}
-
-install_lite_xl_linux() {
-  local tag tmp archive url
-
-  tag="$(github_latest_lite_xl_tag)"
-  if [ -z "$tag" ]; then
-    echo "Unable to find latest Lite XL release tag" >&2
-    return 1
-  fi
-
-  tmp="$(mktemp -d)"
-  archive="$tmp/lite-xl.tar.gz"
-  url="https://github.com/lite-xl/lite-xl/releases/download/${tag}/lite-xl-${tag}-addons-linux-x86_64-portable.tar.gz"
-
-  curl -fL "$url" -o "$archive"
-  tar -xzf "$archive" -C "$tmp"
-
-  rm -rf "$HOME/.local/share/lite-xl" "$HOME/.local/bin/lite-xl"
-  mkdir -p "$HOME/.local/bin" "$HOME/.local/share/lite-xl"
-  cp "$tmp/lite-xl/lite-xl" "$HOME/.local/bin/lite-xl"
-  cp -r "$tmp/lite-xl/data/." "$HOME/.local/share/lite-xl"
-  rm -rf "$tmp"
-}
-
-install_lite_xl_macos() {
-  local tag arch asset tmp dmg mount app_path url
-
-  tag="$(github_latest_lite_xl_tag)"
-  if [ -z "$tag" ]; then
-    echo "Unable to find latest Lite XL release tag" >&2
-    return 1
-  fi
-
-  arch="$(uname -m)"
-  case "$arch" in
-    arm64) asset="macos-arm64.dmg" ;;
-    x86_64) asset="macos-x86_64.dmg" ;;
-    *) asset="macos-universal.dmg" ;;
-  esac
-
-  tmp="$(mktemp -d)"
-  dmg="$tmp/lite-xl.dmg"
-  mount="$tmp/mount"
-  app_path="$HOME/Applications/Lite XL.app"
-  url="https://github.com/lite-xl/lite-xl/releases/download/${tag}/lite-xl-${tag}-addons-${asset}"
-
-  mkdir -p "$mount" "$HOME/Applications" "$HOME/.local/bin"
-  curl -fL "$url" -o "$dmg"
-  hdiutil attach "$dmg" -mountpoint "$mount" -nobrowse -quiet
-  rm -rf "$app_path"
-  cp -R "$mount/Lite XL.app" "$app_path"
-  hdiutil detach "$mount" -quiet
-  cat > "$HOME/.local/bin/lite-xl" <<WRAPPER
-#!/bin/sh
-exec env LITE_XL_DATADIR="$app_path/Contents/Resources" "$app_path/Contents/MacOS/lite-xl" "\$@"
-WRAPPER
-  chmod +x "$HOME/.local/bin/lite-xl"
-  rm -rf "$tmp"
 }
 
 install_bottom_linux() {
@@ -181,62 +116,6 @@ install_yazi_linux() {
   curl -fL "$url" -o "$deb"
   sudo dpkg -i "$deb" </dev/tty
   rm -rf "$tmp"
-}
-
-lite_xl_has_plugin_manager() {
-  [ -f "$HOME/.config/lite-xl/plugins/plugin_manager/init.lua" ] ||
-  [ -f "$HOME/.local/share/lite-xl/plugins/plugin_manager/init.lua" ] ||
-    [ -f "$HOME/Applications/Lite XL.app/Contents/Resources/plugins/plugin_manager/init.lua" ]
-}
-
-lite_xl_user_has_plugin_manager() {
-  [ -f "$HOME/.config/lite-xl/plugins/plugin_manager/init.lua" ]
-}
-
-lpm_arch() {
-  local arch os
-
-  arch="$(uname -m)"
-  os="$(uname | tr '[:upper:]' '[:lower:]')"
-  case "$arch" in
-    arm64) arch="aarch64" ;;
-  esac
-
-  printf '%s-%s\n' "$arch" "$os"
-}
-
-install_lite_xl_plugin_manager() {
-  local lpm tmp arch
-
-  if lite_xl_user_has_plugin_manager; then
-    return 0
-  fi
-
-  arch="$(lpm_arch)"
-  tmp="$(mktemp -d)"
-  lpm="$tmp/lpm"
-
-  curl -fL "https://github.com/lite-xl/lite-xl-plugin-manager/releases/download/latest/lpm.${arch}" -o "$lpm"
-  chmod +x "$lpm"
-  "$lpm" install plugin_manager --assume-yes --userdir="$HOME/.config/lite-xl"
-  rm -rf "$tmp"
-}
-
-sync_lite_xl_plugins() {
-  local lpm plugins
-
-  lpm="$(find "$HOME/.config/lite-xl/plugins/plugin_manager" -maxdepth 1 -type f -name 'lpm.*' -perm -u+x | head -n 1)"
-  if [ ! -x "$lpm" ] || [ ! -f "$HOME/.config/lpm/settings.json" ]; then
-    return 0
-  fi
-
-  plugins="$(
-    python3 -c 'import json, sys; print(" ".join(json.load(open(sys.argv[1])).get("installed", [])))' "$HOME/.config/lpm/settings.json"
-  )"
-  if [ -n "$plugins" ]; then
-    # shellcheck disable=SC2086
-    "$lpm" install $plugins --assume-yes --userdir="$HOME/.config/lite-xl"
-  fi
 }
 
 # Install shell and setup prerequisites
@@ -400,18 +279,6 @@ if ! command -v kitty >/dev/null; then
   fi
 fi
 
-# Install Lite XL
-if ! command -v lite-xl >/dev/null || ! lite_xl_has_plugin_manager; then
-  if is_macos; then
-    install_lite_xl_macos
-  else
-    install_lite_xl_linux
-  fi
-fi
-
-install_lite_xl_plugin_manager
-sync_lite_xl_plugins
-
 # Install git hooks
 CHEZMOI_SRC="$HOME/.local/share/chezmoi"
 ln -sf "$CHEZMOI_SRC/hooks/pre-commit" "$CHEZMOI_SRC/.git/hooks/pre-commit"
@@ -425,6 +292,3 @@ if [ "$(basename "$SHELL")" != "zsh" ]; then
     sudo usermod -s "$(which zsh)" "$USER" </dev/tty
   fi
 fi
-
-# Set editors
-git config --global core.editor "lite-xl"

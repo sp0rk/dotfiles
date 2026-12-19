@@ -1,0 +1,20 @@
+{
+  "theme": "trial-dark.json",
+  "lsp_enabled": false,
+  "editor": {
+    "indentation_guide": "all",
+    "line_wrap": true,
+    "cursor_style": "steady_bar"
+  },
+  "file_explorer": {
+    "show_hidden": true
+  },
+  "plugins": {
+    "orchestrator": {
+      "settings": {
+        "auto_open_dock": "never"
+      }
+    }
+  },
+  "version": 4
+}

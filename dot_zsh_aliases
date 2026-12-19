@@ -21,7 +21,7 @@ alias gpfn="git push -f --no-verify"
 
 # Chezmoi
 alias chezmoicd="cd ~/.local/share/chezmoi"
-alias chezmoilx="cd ~/.local/share/chezmoi && lx ."
+alias chezmoifresh="cd ~/.local/share/chezmoi && fresh --no-restore ."
 alias chezmoip="chezmoi update"
 
 # Scrcpy

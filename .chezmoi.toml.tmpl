@@ -3,7 +3,8 @@
 {{-   $desktopSync = promptBoolOnce . "desktopSync" "Sync Linux Mint desktop configuration" false -}}
 {{- end }}
 [edit]
-    command = "lite-xl"
+    command = {{ joinPath .chezmoi.homeDir ".local/bin/fresh" | quote }}
+    args = ["--simple"]
 
 [data]
     desktopSync = {{ $desktopSync }}

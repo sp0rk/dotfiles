@@ -42,7 +42,8 @@
             "vlc",
             "rhythmbox",
             "org.kde.kdeconnect.app",
-            "spotify"
+            "spotify",
+            "google-chrome"
         ]
     },
     "section2": {

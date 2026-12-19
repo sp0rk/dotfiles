@@ -8,9 +8,9 @@ Managed with [chezmoi](https://chezmoi.io).
 sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply --ssh sp0rk
 ```
 
-`run_onchange_setup.sh` runs automatically when it changes. It installs all managed tools, symlinks the repo git hook, sets the default shell to zsh, and sets git/chezmoi editors to `lite-xl`.
+The setup script installs shell and desktop tools and links the repository's Git hooks. Chezmoi also provisions Fresh and configures it for Git, Zsh, Kitty, and `chezmoi edit`.
 
-On macOS, packages are installed with Homebrew where available. Lite XL is installed from the latest official GitHub DMG into `~/Applications`. On Linux, apt is used for packaged tools, and Lite XL is installed from the latest official GitHub tarball into `~/.local`.
+Linux uses Fresh's official user-local installer. On macOS, the setup uses the Homebrew formula. Kitty F2 opens Fresh in the current directory and F9 opens a separate Kitty window.
 
 ## Managed tools
 
@@ -29,7 +29,7 @@ On macOS, packages are installed with Homebrew where available. Lite XL is insta
   - **tldr** — Better `man`.
 - Apps
   - **kitty** — Terminal emulator.
-  - **Lite XL** — Text editor.
+  - **Fresh** — Terminal text editor.
 
 ## Zsh Plugins
 
@@ -78,7 +78,6 @@ Following files are created empty by chezmoi and never overwritten. Edit them di
 | `~/.config/zsh/post.local.zsh` | Sourced at the end of `.zshrc` |
 | `~/.config/zsh/aliases.local.zsh` | Sourced at the end of `.zsh_aliases` |
 | `~/.config/kitty/local.conf` | Included at the end of `kitty.conf` |
-| `~/.config/lite-xl/local.lua` | Loaded at the end of Lite XL `init.lua` |
 
 Put shell-style assignments in `~/.config/zsh/secrets.local`, for example `FOO_API_KEY=bar`.
 They are exported automatically so commands launched from zsh can read them from the environment.
@@ -106,8 +105,8 @@ state. Cinnamon, Plank, or Ulauncher may need restarting after restoration.
 ## Git hooks
 
 A Linux-only `pre-commit` hook captures and stages opted-in desktop state. A
-`pre-push` hook checks `chezmoi diff` before pushing; if there are unapplied
-changes, it prompts to apply, force push, or abort. Both hooks are symlinked from
+`pre-push` hook checks for unapplied files before pushing and skips script
+entries in the diff. It prompts to apply, skip the check, or abort. Both hooks are symlinked from
 `hooks/` by `run_onchange_setup.sh`.
 
 ## Preview

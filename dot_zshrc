@@ -71,11 +71,8 @@ source ~/.zsh_aliases
 
 ZSH_COMMAND_TIME_MIN_SECONDS=1
 
-export EDITOR="lite-xl"
-
-lx() {
-  lite-xl "$@" >/dev/null 2>&1 &!
-}
+export EDITOR="fresh"
+export VISUAL="fresh"
 
 y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd

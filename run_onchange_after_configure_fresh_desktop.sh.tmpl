@@ -1,0 +1,16 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+
+set -euo pipefail
+
+# Desktop entry hash: {{ include "dot_local/share/applications/fresh-kitty.desktop.tmpl" | sha256sum }}
+applications_dir="$HOME/.local/share/applications"
+desktop_id=fresh-kitty.desktop
+
+if command -v update-desktop-database >/dev/null; then
+  update-desktop-database "$applications_dir"
+fi
+
+IFS=';' read -r -a mime_types < <(sed -n 's/^MimeType=//p' "$applications_dir/$desktop_id")
+xdg-mime default "$desktop_id" "${mime_types[@]}"
+{{- end }}
