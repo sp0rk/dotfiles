@@ -53,6 +53,13 @@ zstyle ':fzf-tab:complete:*' fzf-preview '
 '
 source $ZSH/oh-my-zsh.sh
 
+{{ if ne (env "CDX_DOTFILES") "1" -}}
+# The macOS plugin defines a cdx function that shadows the Docker launcher.
+if [[ -x "$HOME/.local/bin/cdx" ]] && (( $+functions[cdx] )); then
+  unfunction cdx
+fi
+
+{{ end -}}
 # Zoxide (smart cd)
 eval "$(zoxide init zsh --cmd cd)"
 
