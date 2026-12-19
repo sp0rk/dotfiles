@@ -16,5 +16,9 @@
       }
     }
   },
+  "keybindings": [
+    { "key": "w", "modifiers": ["ctrl"], "action": "semantic_selection_expand" },
+    { "key": "w", "modifiers": ["ctrl", "shift"], "action": "semantic_selection_shrink" }
+  ],
   "version": 4
 }
