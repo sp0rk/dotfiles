@@ -7,3 +7,4 @@ f6 -> open new tab
 f7 -> switch to next tab
 f8 -> close current tab (confirm)
 f9 -> open a new Kitty window
+f11 -> open a cdx window from the host, or a host Kitty window from cdx
