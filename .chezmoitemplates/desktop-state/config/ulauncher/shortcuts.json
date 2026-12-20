@@ -48,5 +48,15 @@
         "is_default_search": false,
         "run_without_argument": true,
         "added": 1792053565.892445
+    },
+    "abb79859-25fd-48ff-bbfc-9f20471ea4c1": {
+        "id": "abb79859-25fd-48ff-bbfc-9f20471ea4c1",
+        "name": "cdx",
+        "keyword": "cdx",
+        "cmd": "sh -c 'exec \"$HOME/.local/bin/cdx\"'",
+        "icon": null,
+        "is_default_search": false,
+        "run_without_argument": true,
+        "added": 1797803473
     }
 }
