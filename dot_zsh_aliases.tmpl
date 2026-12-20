@@ -5,6 +5,25 @@ alias lst="eza --group-directories-last --time-style relative -halTL=2"
 # Bat
 alias cat='bat --paging=never'
 
+# Copy stdin to the clipboard.
+function c {
+  if [[ $OSTYPE == darwin* ]]; then
+    command pbcopy
+  elif [[ -n ${WAYLAND_DISPLAY:-} ]] && (( $+commands[wl-copy] )); then
+    command wl-copy --type 'text/plain;charset=utf-8'
+  elif [[ -n ${DISPLAY:-} ]] && (( $+commands[xclip] )); then
+    command xclip -selection clipboard -in
+  else
+    # In cdx, Kitty receives this on the host through the terminal.
+    setopt localoptions pipefail
+    local encoded
+    {
+      encoded=$(command base64 | command tr -d '\n') || return 1
+      printf '\e]52;c;%s\e\\' "$encoded"
+    } >/dev/tty
+  fi
+}
+
 {{ if ne (env "CDX_DOTFILES") "1" -}}
 # Docker
 alias dr="docker run -it --rm=true"

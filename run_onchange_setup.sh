@@ -197,6 +197,9 @@ else
   command -v fzf >/dev/null || apt_install fzf
   deb_package_installed zoxide || apt_install zoxide
   command -v magick >/dev/null || apt_install imagemagick
+  if ! command -v xclip >/dev/null || ! command -v wl-copy >/dev/null; then
+    apt_install xclip wl-clipboard
+  fi
 fi
 
 if is_macos; then
