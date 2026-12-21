@@ -12,6 +12,13 @@ The setup script installs shell and desktop tools and links the repository's Git
 
 Linux uses Fresh's official user-local installer. On macOS, the setup uses the Homebrew formula. Kitty F2 opens Fresh in the current directory and F9 opens a separate Kitty window.
 
+On macOS, Finder opens the managed text and config formats in Fresh in a new Kitty
+window. Edit the `extensions` list in `run_onchange_after_configure_fresh_finder.sh`
+to share additional defaults across Macs. To add a type on one Mac, select a file
+in Finder and use **Get Info → Open with → kitty → Change All**. The script only
+reapplies defaults for types on its list when the script changes. Removing a type
+from the list leaves its existing Finder default in place.
+
 ## cdx container
 
 Run `cdx dotfiles` on the host to apply the CLI profile from this checkout to the

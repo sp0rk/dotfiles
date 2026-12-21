@@ -17,6 +17,7 @@ sn_values.zsh
 .sn.zsh
 00_install_fresh.sh
 configure_fresh_desktop.sh
+configure_fresh_finder.sh
 restore_linux_desktop_state.sh
 setup.sh
 {{ end }}
@@ -27,4 +28,9 @@ private_dot_config/input-remapper-2
 
 {{ if ne .chezmoi.os "linux" }}
 .local/share/applications/fresh-kitty.desktop
+{{ end }}
+
+{{ if ne .chezmoi.os "darwin" }}
+.config/kitty/launch-actions.conf
+configure_fresh_finder.sh
 {{ end }}
