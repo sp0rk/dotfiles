@@ -11,7 +11,7 @@ needs_package() {
 }
 
 missing=()
-for package in color-highlighter decode-lens spellcheck; do
+for package in color-highlighter decode-lens; do
   if needs_package "$package"; then
     missing+=("$package")
   fi
