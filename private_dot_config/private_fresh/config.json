@@ -18,7 +18,8 @@
   },
   "keybindings": [
     { "key": "w", "modifiers": ["ctrl"], "action": "semantic_selection_expand" },
-    { "key": "w", "modifiers": ["ctrl", "shift"], "action": "semantic_selection_shrink" }
+    { "key": "w", "modifiers": ["ctrl", "shift"], "action": "semantic_selection_shrink" },
+    { "key": "m", "modifiers": ["ctrl"], "action": "markdownToggleCompose" }
   ],
   "version": 4
 }
